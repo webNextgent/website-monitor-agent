@@ -1,0 +1,83 @@
+<%- include('partials/header') %>
+<section class="hero-row">
+  <div>
+    <h1>Website Dashboard</h1>
+    <p>Dynamic monitoring for up to <%= maxWebsites %> websites.</p>
+  </div>
+  <form method="post" action="/runs/manual">
+    <button class="btn primary">Run All Active Websites Now</button>
+  </form>
+</section>
+
+<section class="stats-grid">
+  <div class="card stat"><span>Total websites</span><strong><%= totalWebsites %> / <%= maxWebsites %></strong></div>
+  <div class="card stat"><span>Active websites</span><strong><%= activeWebsites %></strong></div>
+  <div class="card stat"><span>Latest run</span><strong><%= latestRun ? ('#' + latestRun.id + ' · ' + latestRun.status) : 'None' %></strong></div>
+  <div class="card stat"><span>Latest progress</span><strong><%= latestRun ? (latestRun.completed + '/' + latestRun.total) : '0/0' %></strong></div>
+</section>
+
+<section class="card">
+  <h2>Add One Website</h2>
+  <form method="post" action="/websites" class="form-grid three">
+    <label>Website name<input name="name" placeholder="India Daily Buzz"></label>
+    <label>Website URL<input name="url" placeholder="https://example.com" required></label>
+    <label>Status<select name="active"><option value="true">Active</option><option value="false">Paused</option></select></label>
+    <div><button class="btn primary">Add Website</button></div>
+  </form>
+</section>
+
+<section class="toolbar">
+  <form method="get" action="/" class="search-form">
+    <input name="search" value="<%= search %>" placeholder="Search website name or URL">
+    <button class="btn">Search</button>
+  </form>
+  <a class="btn" href="/bulk">Bulk add websites</a>
+</section>
+
+<form method="post" action="/websites/bulk-action">
+  <section class="card table-wrap">
+    <div class="bulk-bar">
+      <select name="action" required>
+        <option value="">Bulk action</option>
+        <option value="activate">Activate</option>
+        <option value="pause">Pause</option>
+        <option value="check">Run check</option>
+        <option value="delete">Delete</option>
+      </select>
+      <button class="btn">Apply</button>
+    </div>
+    <table>
+      <thead><tr><th><input type="checkbox" data-check-all></th><th>Website</th><th>Active</th><th>Last status</th><th>Desktop Contact</th><th>Desktop News</th><th>Mobile Contact</th><th>Mobile News</th><th>Actions</th></tr></thead>
+      <tbody>
+      <% if (!websites.length) { %><tr><td colspan="9" class="empty">No websites found.</td></tr><% } %>
+      <% websites.forEach(function(site) { %>
+        <tr>
+          <td><input type="checkbox" name="ids" value="<%= site.id %>"></td>
+          <td><a href="/websites/<%= site.id %>"><strong><%= site.name %></strong></a><br><small><%= site.url %></small></td>
+          <td><span class="badge <%= site.active ? 'healthy' : 'muted' %>"><%= site.active ? 'Active' : 'Paused' %></span></td>
+          <td><span class="badge <%= site.last_status || 'muted' %>"><%= site.last_status || 'Never checked' %></span><br><small><%= site.last_checked_at ? new Date(site.last_checked_at).toLocaleString() : '' %></small></td>
+          <td><%= statusLabel(site.desktop_contact_status) %></td>
+          <td><%= statusLabel(site.desktop_news_status) %></td>
+          <td><%= statusLabel(site.mobile_contact_status) %></td>
+          <td><%= statusLabel(site.mobile_news_status) %></td>
+          <td class="actions">
+            <button class="btn small" type="submit" formaction="/websites/<%= site.id %>/check" formmethod="post">Check</button>
+            <button class="btn small" type="submit" formaction="/websites/<%= site.id %>/toggle" formmethod="post"><%= site.active ? 'Pause' : 'Activate' %></button>
+          </td>
+        </tr>
+      <% }) %>
+      </tbody>
+    </table>
+  </section>
+</form>
+
+<div class="pagination">
+  <% for (let p = 1; p <= pages; p += 1) { %>
+    <a class="<%= p === page ? 'active' : '' %>" href="/?page=<%= p %>&search=<%= encodeURIComponent(search) %>"><%= p %></a>
+  <% } %>
+</div>
+
+<% if (latestRun && latestRun.status === 'running') { %>
+<script>setTimeout(function(){ window.location.reload(); }, 10000);</script>
+<% } %>
+<%- include('partials/footer') %>

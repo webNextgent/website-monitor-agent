@@ -1,0 +1,17 @@
+<%- include('partials/header') %>
+<h1>Monitoring Runs</h1>
+<section class="card table-wrap">
+<table>
+  <thead><tr><th>Run</th><th>Type</th><th>Status</th><th>Progress</th><th>Healthy</th><th>Warning</th><th>Critical</th><th>Started</th></tr></thead>
+  <tbody>
+    <% runs.forEach(function(run) { %>
+      <tr>
+        <td><a href="/runs/<%= run.id %>">#<%= run.id %></a></td><td><%= run.run_type %></td><td><span class="badge <%= run.status === 'completed' ? 'healthy' : 'warning' %>"><%= run.status %></span></td>
+        <td><%= run.completed %>/<%= run.total %></td><td><%= run.healthy %></td><td><%= run.warning %></td><td><%= run.critical %></td><td><%= new Date(run.started_at).toLocaleString() %></td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>
+</section>
+<div class="pagination"><% for (let p=1; p<=pages; p+=1) { %><a class="<%= p===page ? 'active' : '' %>" href="/runs?page=<%= p %>"><%= p %></a><% } %></div>
+<%- include('partials/footer') %>

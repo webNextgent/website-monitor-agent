@@ -1,0 +1,14 @@
+<%- include('partials/header') %>
+<h1>Bulk Import Websites</h1>
+<p>Add up to <%= maxWebsites %> websites through CSV, XLSX, or pasted URLs. Current count: <strong><%= currentCount %></strong>.</p>
+<section class="card">
+  <form method="post" action="/bulk/preview" enctype="multipart/form-data">
+    <label>CSV or XLSX file<input type="file" name="file" accept=".csv,.xlsx"></label>
+    <p><a href="/bulk/template.csv">Download CSV template</a></p>
+    <label>Or paste websites, one per line
+      <textarea name="urls" rows="14" placeholder="https://site1.com&#10;Site Two | https://site2.com"></textarea>
+    </label>
+    <button class="btn primary">Preview Import</button>
+  </form>
+</section>
+<%- include('partials/footer') %>

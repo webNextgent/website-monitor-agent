@@ -1,0 +1,26 @@
+<%- include('partials/header') %>
+<h1>Import Preview</h1>
+<div class="stats-grid two">
+  <div class="card stat"><span>Valid</span><strong><%= validCount %></strong></div>
+  <div class="card stat"><span>Invalid / duplicate</span><strong><%= invalidCount %></strong></div>
+</div>
+<section class="card table-wrap">
+  <table>
+    <thead><tr><th>Row</th><th>Name</th><th>URL</th><th>Status</th></tr></thead>
+    <tbody>
+      <% rows.forEach(function(row) { %>
+        <tr><td><%= row.rowNumber %></td><td><%= row.name %></td><td><%= row.url %></td><td><span class="badge <%= row.valid ? 'healthy' : 'critical' %>"><%= row.valid ? 'Valid' : row.reason %></span></td></tr>
+      <% }) %>
+    </tbody>
+  </table>
+</section>
+<div class="toolbar">
+  <a class="btn" href="/bulk">Back</a>
+  <% if (validCount > 0) { %>
+  <form method="post" action="/bulk/commit">
+    <input type="hidden" name="payload" value="<%= payload %>">
+    <button class="btn primary">Import <%= validCount %> Websites</button>
+  </form>
+  <% } %>
+</div>
+<%- include('partials/footer') %>

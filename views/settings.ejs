@@ -1,0 +1,12 @@
+<%- include('partials/header') %>
+<h1>Monitoring Settings</h1>
+<section class="card narrow">
+<form method="post" action="/settings">
+  <label>Daily start time<input type="time" name="daily_time" value="<%= settings.daily_time || '02:00' %>" required></label>
+  <label>Timezone<input name="timezone" value="<%= settings.timezone || 'Asia/Dhaka' %>" placeholder="Asia/Dhaka" required></label>
+  <label class="check-label"><input type="checkbox" name="instant_alerts" <%= settings.instant_alerts === 'true' ? 'checked' : '' %>> Send instant alerts for critical failures</label>
+  <button class="btn primary">Save Settings</button>
+</form>
+</section>
+<p>Telegram and email credentials are configured in the server <code>.env</code> file.</p>
+<%- include('partials/footer') %>

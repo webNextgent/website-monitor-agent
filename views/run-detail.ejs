@@ -1,0 +1,33 @@
+<%- include('partials/header') %>
+<section class="hero-row">
+  <div><h1>Run #<%= run.id %></h1><p><%= run.run_type %> run, started <%= new Date(run.started_at).toLocaleString() %></p></div>
+  <a class="btn" href="/runs/<%= run.id %>/export.csv">Export CSV</a>
+</section>
+<section class="stats-grid">
+  <div class="card stat"><span>Progress</span><strong><%= run.completed %>/<%= run.total %></strong></div>
+  <div class="card stat"><span>Healthy</span><strong><%= run.healthy %></strong></div>
+  <div class="card stat"><span>Warning</span><strong><%= run.warning %></strong></div>
+  <div class="card stat"><span>Critical</span><strong><%= run.critical %></strong></div>
+</section>
+<section class="card table-wrap">
+<table>
+<thead><tr><th>Website</th><th>Status</th><th>HTTP</th><th>Load</th><th>Desktop Contact</th><th>Desktop News</th><th>Mobile Contact</th><th>Mobile News</th><th>Issues</th></tr></thead>
+<tbody>
+<% checks.forEach(function(check) { %>
+<tr>
+  <td><a href="/websites/<%= check.website_id %>"><strong><%= check.website_name %></strong></a><br><small><%= check.website_url %></small></td>
+  <td><span class="badge <%= check.status %>"><%= check.status %></span></td>
+  <td><%= check.homepage_status_code ?? '' %></td><td><%= check.load_time_ms ? check.load_time_ms + ' ms' : '' %></td>
+  <td><%= statusLabel(check.desktop_contact_status) %></td><td><%= statusLabel(check.desktop_news_status) %></td>
+  <td><%= statusLabel(check.mobile_contact_status) %></td><td><%= statusLabel(check.mobile_news_status) %></td>
+  <td class="issues"><%= check.error_summary || '' %></td>
+</tr>
+<% }) %>
+</tbody>
+</table>
+</section>
+
+<% if (run.status === 'running') { %>
+<script>setTimeout(function(){ window.location.reload(); }, 8000);</script>
+<% } %>
+<%- include('partials/footer') %>

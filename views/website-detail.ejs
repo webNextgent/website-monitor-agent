@@ -1,0 +1,37 @@
+<%- include('partials/header') %>
+<section class="hero-row">
+  <div><h1><%= website.name %></h1><p><a href="<%= website.url %>" target="_blank" rel="noreferrer"><%= website.url %></a></p></div>
+  <form method="post" action="/websites/<%= website.id %>/check"><button class="btn primary">Run Check Now</button></form>
+</section>
+<section class="card">
+  <h2>Edit Website</h2>
+  <form method="post" action="/websites/<%= website.id %>/update" class="form-grid two">
+    <label>Name<input name="name" value="<%= website.name %>" required></label>
+    <label>URL<input name="url" value="<%= website.url %>" required></label>
+    <button class="btn primary">Save Changes</button>
+  </form>
+  <div class="toolbar top-gap">
+    <form method="post" action="/websites/<%= website.id %>/toggle"><button class="btn"><%= website.active ? 'Pause Monitoring' : 'Activate Monitoring' %></button></form>
+    <form method="post" action="/websites/<%= website.id %>/delete" onsubmit="return confirm('Delete this website and its history?')"><button class="btn danger">Delete Website</button></form>
+  </div>
+</section>
+<section class="card table-wrap">
+  <h2>Recent Checks</h2>
+  <table>
+    <thead><tr><th>Time</th><th>Status</th><th>Desktop Contact</th><th>Desktop News</th><th>Mobile Contact</th><th>Mobile News</th><th>Issues / Screenshots</th></tr></thead>
+    <tbody>
+      <% checks.forEach(function(check) { %>
+      <tr>
+        <td><%= check.started_at ? new Date(check.started_at).toLocaleString() : '' %></td>
+        <td><span class="badge <%= check.status %>"><%= check.status %></span></td>
+        <td><%= statusLabel(check.desktop_contact_status) %></td><td><%= statusLabel(check.desktop_news_status) %></td>
+        <td><%= statusLabel(check.mobile_contact_status) %></td><td><%= statusLabel(check.mobile_news_status) %></td>
+        <td class="issues"><%= check.error_summary || '' %>
+          <% (check.screenshot_paths || []).forEach(function(shot) { %><div><a target="_blank" href="<%= shot %>">Open screenshot</a></div><% }) %>
+        </td>
+      </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</section>
+<%- include('partials/footer') %>

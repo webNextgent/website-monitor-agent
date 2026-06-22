@@ -1,0 +1,11 @@
+</main>
+<footer class="footer">Website Monitor Agent</footer>
+<script>
+  document.querySelectorAll('[data-check-all]').forEach(function(box) {
+    box.addEventListener('change', function() {
+      document.querySelectorAll('input[name="ids"]').forEach(function(item) { item.checked = box.checked; });
+    });
+  });
+</script>
+</body>
+</html>

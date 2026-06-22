@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title><%= title %> | Website Monitor Agent</title>
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><a href="/">Website Monitor Agent</a></div>
+  <nav>
+    <a href="/">Websites</a>
+    <a href="/bulk">Bulk Import</a>
+    <a href="/runs">Runs</a>
+    <a href="/settings">Settings</a>
+  </nav>
+</header>
+<main class="container">
+  <% if (message) { %><div class="alert success"><%= message %></div><% } %>
+  <% if (error) { %><div class="alert danger"><%= error %></div><% } %>
